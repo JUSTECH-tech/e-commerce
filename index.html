@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>XLIT E‑Commerce</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&family=Poppins:wght@600;700&display=swap" rel="stylesheet">
+ 
+</head>
+<body>
+  <header class="navbar" role="banner">
+    <div class="brand" aria-hidden>
+      <div class="logo">
+        <img src="IMG_4129.JPG" alt="">
+      </div>
+      <h1>XLIT Market</h1>
+    </div>
+    <div class="search" role="search">
+      <input id="searchInput" placeholder="Search products, brands, categories..." aria-label="Search products" />
+    </div>
+    <div class="nav-actions" role="navigation" aria-label="Top actions">
+      <button class="icon-btn" aria-label="Account">👤</button>
+      <button class="icon-btn" aria-label="Wishlist">♡</button>
+      <div class="icon-btn cart-badge" style="position:relative">
+        <button id="cartBtn" aria-label="Open cart">🛒</button>
+        <div class="cart-count" id="cartCount" aria-live="polite">0</div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- HERO -->
+    <section class="hero" aria-label="Main hero">
+      <div class="hero-left" aria-hidden="false">
+        <div class="hero-slider" id="heroSlider">
+          <div class="slide active">
+            <div class="text">
+              <h2>Mega Sale — Up to 50% Off</h2>
+              <p>Discover curated picks across electronics, fashion, home & more. Limited time only.</p>
+              <a href="#products" class="cta">Shop Deals</a>
+            </div>
+          </div>
+          <div class="slide">
+            <div class="text">
+              <h2>New Arrivals — Fresh This Week</h2>
+              <p>Handpicked new items added daily. See what’s trending now.</p>
+              <a href="#products" class="cta">Browse New</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <aside class="hero-right" aria-hidden="true">
+        <div class="promo-card">
+          <img src="https://images.unsplash.com/photo-1580910051073-49a4c1df2d9f?auto=format&fit=crop&w=80&q=60" alt="promo">
+          <div class="meta">
+            <div style="font-weight:700">Free Shipping</div>
+            <div class="muted">On orders above $49</div>
+          </div>
+        </div>
+        <div class="promo-card">
+          <img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=80&q=60" alt="promo">
+          <div class="meta">
+            <div style="font-weight:700">Secure Checkout</div>
+            <div class="muted">Multiple payment options</div>
+          </div>
+        </div>
+      </aside>
+    </section>
+
+    <!-- Categories -->
+    <section class="categories" aria-label="Product categories">
+      <div class="cat fade-up in" data-cat="electronics">
+        <img src="https://images.unsplash.com/photo-1510557880182-3d4d3e8b9b7d?auto=format&fit=crop&w=200&q=60" alt="Electronics"><div><strong>Electronics</strong><div class="muted">Gadgets & accessories</div></div>
+      </div>
+      <div class="cat fade-up in" data-cat="fashion">
+        <img src="https://images.unsplash.com/photo-1521334884684-d80222895322?auto=format&fit=crop&w=200&q=60" alt="Fashion"><div><strong>Fashion</strong><div class="muted">Trending apparel</div></div>
+      </div>
+      <div class="cat fade-up in" data-cat="home">
+        <img src="https://images.unsplash.com/photo-1503602642458-232111445657?auto=format&fit=crop&w=200&q=60" alt="Home"><div><strong>Home</strong><div class="muted">Furniture & decor</div></div>
+      </div>
+      <div class="cat fade-up in" data-cat="grocery">
+        <img src="https://images.unsplash.com/photo-1523983304672-5c6b6217c8a4?auto=format&fit=crop&w=200&q=60" alt="Grocery"><div><strong>Grocery</strong><div class="muted">Daily essentials</div></div>
+      </div>
+    </section>
+
+    <!-- MAIN CONTENT -->
+    <section class="container">
+      <aside class="sidebar">
+        <div class="panel filter" aria-label="Filters">
+          <h3>Filters</h3>
+          <div style="margin-bottom:10px">
+            <label class="muted">Price range</label>
+            <div class="row range"><input id="minPrice" type="number" placeholder="Min" style="width:100px;padding:8px;border-radius:8px;border:1px solid var(--divider)"><input id="maxPrice" type="number" placeholder="Max" style="width:100px;padding:8px;border-radius:8px;border:1px solid var(--divider)"><button class="btn" id="applyFilter">Apply</button></div>
+          </div>
+          <div style="margin-top:8px">
+            <label class="muted">Sort</label>
+            <select id="sortBy" style="width:100%;padding:8px;border-radius:8px;border:1px solid var(--divider);margin-top:6px">
+              <option value="popular">Popular</option>
+              <option value="newest">Newest</option>
+              <option value="price-asc">Price: Low → High</option>
+              <option value="price-desc">Price: High → Low</option>
+            </select>
+          </div>
+        </div>
+
+        <div style="height:16px"></div>
+        <div class="panel" aria-label="Deals">
+          <h3>Flash deals</h3>
+          <div class="row" style="margin-top:8px">
+            <div style="flex:1">
+              <div style="font-weight:700">Wireless Headphones</div>
+              <div class="muted">Ends in <span id="dealTimer">00:12:34</span></div>
+            </div>
+            <div style="width:64px;height:64px;background:#fff;border-radius:8px;overflow:hidden"><img src="https://images.unsplash.com/photo-1518444021241-3b7cdc4a86f7?auto=format&fit=crop&w=200&q=60" style="width:100%;height:100%;object-fit:cover" alt="deal"></div>
+          </div>
+        </div>
+      </aside>
+
+      <div>
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">
+          <h2 id="products">Products</h2>
+          <div class="muted">Showing <span id="resultCount">12</span> items</div>
+        </div>
+
+        <div class="grid" id="productGrid" aria-live="polite">
+          <!-- products injected here -->
+        </div>
+
+      </div>
+    </section>
+
+    <!-- Quick view modal -->
+    <div id="quickModal" class="modal" role="dialog" aria-modal="true" aria-hidden="true">
+      <div class="modal-card" role="document">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+          <div style="font-weight:700">Quick view</div>
+          <button id="closeModal" class="icon-btn" aria-label="Close quick view">✕</button>
+        </div>
+        <div class="modal-grid">
+          <div>
+            <div style="height:320px;background:#fafafa;border-radius:10px;display:flex;align-items:center;justify-content:center"><img id="modalImg" src="" alt="product preview" style="max-width:100%;max-height:100%"></div>
+            <div class="thumbs" id="thumbs"></div>
+          </div>
+          <div>
+            <div id="modalName" style="font-weight:700;font-size:18px"></div>
+            <div id="modalPrice" style="margin-top:8px;color:var(--accent);font-weight:800;font-size:20px"></div>
+            <p id="modalDesc" class="muted" style="margin-top:10px"></p>
+            <div style="margin-top:12px;display:flex;gap:8px">
+              <button id="addToCartModal" class="btn primary">Add to cart</button>
+              <button id="viewDetail" class="btn">View details</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mini cart -->
+    <aside id="miniCart" class="mini-cart" aria-label="Cart drawer">
+      <div style="padding:12px;border-bottom:1px solid var(--divider);display:flex;justify-content:space-between;align-items:center">
+        <div style="font-weight:700">Your cart</div>
+        <button id="closeCart" class="icon-btn">✕</button>
+      </div>
+      <div class="body" id="cartBody">
+        <div class="muted">No items yet. Add something nice ✨</div>
+      </div>
+      <div style="padding:12px;border-top:1px solid var(--divider);display:flex;justify-content:space-between;align-items:center">
+        <div style="font-weight:700">Total: <span id="cartTotal">$0.00</span></div>
+        <button class="btn primary">Checkout</button>
+      </div>
+    </aside>
+
+  </main>
+
+  <footer>
+    <div class="footer-grid">
+      <div>
+        <div style="font-weight:700">Customer Service</div>
+        <div class="muted">Help center · Returns · Shipping</div>
+      </div>
+      <div>
+        <div style="font-weight:700">About</div>
+        <div class="muted">Company · Careers · Press</div>
+      </div>
+      <div>
+        <div style="font-weight:700">Legal</div>
+        <div class="muted">Privacy · Terms</div>
+      </div>
+      <div>
+        <div style="font-weight:700">Follow us</div>
+        <div class="muted">Twitter · Instagram · Facebook</div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
